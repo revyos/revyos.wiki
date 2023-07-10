@@ -18,10 +18,9 @@ sudo dpkg -i ./debian-ports-archive-keyring_2023.02.01_all.deb
 
 ## 创建打包环境
 
-
 ### revyos-c910v
 
-```
+```bash
 export SUFFIX=revyos-c910v-sbuild
 sudo sbuild-createchroot --debootstrap=debootstrap --arch=riscv64 \
 	--chroot-suffix=-$SUFFIX \
@@ -37,4 +36,12 @@ sudo sbuild-createchroot --debootstrap=debootstrap --arch=riscv64 \
 sudo sed -i 's/deb http/deb [trusted=yes] http/g' /srv/chroot/sid-riscv64-$SUFFIX/etc/apt/sources.list
 sudo rm -rf /srv/chroot/sid-riscv64-$SUFFIX/var/lib/apt/lists/*
 echo "command-prefix=eatmydata" | sudo tee -a /etc/schroot/chroot.d/sid-riscv64-$SUFFIX-*
+```
+
+## 构建命令
+
+### revyos-c910v
+
+```bash
+sbuild --arch=riscv64 -d sid -c sid-riscv64-revyos-c910v-sbuild xxx.dsc
 ```
