@@ -14,6 +14,10 @@ sudo apt install -y \
 # 修正宿主的debian-ports证书相关问题 现阶段可能不需要了
 wget https://mirror.sjtu.edu.cn/debian/pool/main/d/debian-ports-archive-keyring/debian-ports-archive-keyring_2023.02.01_all.deb
 sudo dpkg -i ./debian-ports-archive-keyring_2023.02.01_all.deb
+
+
+# sbuild 增加当前用户免root
+sudo sbuild-adduser $USER
 ```
 
 ## 创建打包环境
