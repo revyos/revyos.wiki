@@ -26,6 +26,7 @@ DN=2000000：指定测试数组a[]、b[]、c[]的大小（Array size）。该值
 参考结果：
 
 ```
+debian@lpi4a:~/Desktop/STREAM$ ./stream
 -------------------------------------------------------------
 STREAM version $Revision: 5.10 $
 -------------------------------------------------------------
@@ -47,8 +48,8 @@ Number of Threads requested = 8
 Number of Threads counted = 8
 -------------------------------------------------------------
 Your clock granularity/precision appears to be 1 microseconds.
-Each test below will take on the order of 19781 microseconds.
-   (= 19781 clock ticks)
+Each test below will take on the order of 21622 microseconds.
+   (= 21622 clock ticks)
 Increase the size of the arrays if this shows that
 you are not getting at least 20 clock ticks per test.
 -------------------------------------------------------------
@@ -57,10 +58,10 @@ For best results, please be sure you know the
 precision of your system timer.
 -------------------------------------------------------------
 Function    Best Rate MB/s  Avg time     Min time     Max time
-Copy:            8312.5     0.019363     0.019248     0.019702
-Scale:           8282.4     0.019380     0.019318     0.019476
-Add:             6204.4     0.038837     0.038682     0.038964
-Triad:           6205.5     0.038791     0.038675     0.038912
+Copy:            8364.2     0.019258     0.019129     0.019508
+Scale:           8291.0     0.019572     0.019298     0.020162
+Add:             6223.6     0.038835     0.038563     0.040011
+Triad:           6222.5     0.038776     0.038570     0.039470
 -------------------------------------------------------------
 Solution Validates: avg error less than 1.000000e-13 on all three arrays
 -------------------------------------------------------------
