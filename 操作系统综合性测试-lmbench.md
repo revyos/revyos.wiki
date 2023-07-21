@@ -39,6 +39,8 @@ sudo apt install gcc make libntirpc-dev -y
 执行命令进行编译，配置，并测试
 
 ```
+cd lmbench3
+cd src
 make results
 ```
 
