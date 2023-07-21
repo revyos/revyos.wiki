@@ -59,7 +59,7 @@ coremark 总体测试时间较短。
 ```
 $ git clone https://github.com/microseyuyu/coremark.git
 $ cd coremark
-$ sudo make -4
+$ sudo make
 ```
 
 ## 分析报告
