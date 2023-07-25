@@ -261,8 +261,12 @@ video stream----+--->| omxh264dec +------>| video-sink +----+-->| player |
 | ❌ |  | Snappy | Debian 未收录 |
 | ❌ |  | Totem | 需要 GTK3，然而 GTK3 不支持 EGL on X11 |
 
-最初选择的播放器是 Totem，但是发现 Totem 无法指定除了 gtkglsink 以外的 video-sink，且 RevyOS 无法支持
-随后选择了 Parole ，该软件由 GObject 编写，寻找其构建 parole_gst 对象时的方法 parole_gst_constructed，将 video-sink 设置为前文已验证的 glimagesink，至此，粗略的适配工作完成。
+最初选择的播放器是 Totem，但是发现 Totem 无法指定除了 gtkglsink 以外的 video-sink，且由于 RevyOS 不支持 gtkglsink，所以支持 Totem 播放器的难度较大。
+对支持 GStreamer 的播放器进行排查后发现了 Parole ， Parole 由 GObject 编写，与常见的面向对象编程略有区别。寻找其构建 parole_gst 对象时的方法 parole_gst_constructed，将 video-sink 属性设置为前文已验证的 glimagesink，补丁：
+
+[parole-01-add-glimagesink-support.patch](https://gist.github.com/Sakura286/26777ea8204c1819885e093806a4f7ca#file-parole-01-add-glimagesink-support-patch)
+
+至此，粗略的适配工作完成。
 
 ## 总结：RevyOS 适配工作
 
